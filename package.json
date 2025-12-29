@@ -1,0 +1,16 @@
+{
+  "name": "workshop-sistemi",
+  "version": "1.0.0",
+  "description": "Workshop Etkinlik Sistemi",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^4.22.1",
+    "mongoose": "^9.0.2",
+    "path": "^0.12.7",
+    "socket.io": "^4.8.3"
+  }
+}

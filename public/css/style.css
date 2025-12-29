@@ -1,0 +1,68 @@
+:root {
+    --bg-color: #F5EBE0;         /* Arka Plan - Toprak/Nude */
+    --card-bg: #E3D5CA;          /* Kartlar - Pastel Bej */
+    --accent-pink: #D6ADAD;      /* Butonlar - Pastel Pembe */
+    --text-color: #4A3F35;       /* Yazı - Koyu Kahve */
+    --input-bg: #FAF7F2;         /* Inputlar - Krem */
+    --button-hover: #C59696;     /* Hover - Gül Kurusu */
+    --delete-red: #E29595;       /* Silme Butonu - Pastel Kırmızı */
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.container {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    width: 100%;
+    max-width: 800px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    box-sizing: border-box;
+}
+
+button {
+    padding: 12px 20px;
+    background-color: var(--accent-pink);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover { background-color: var(--button-hover); }
+
+.workshop-card {
+    background: var(--input-bg);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border-left: 5px solid var(--accent-pink);
+}
+
+.status-tag {
+    font-size: 0.8rem;
+    padding: 4px 8px;
+    border-radius: 5px;
+    float: right;
+}

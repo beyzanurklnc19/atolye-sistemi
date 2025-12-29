@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yönetici Paneli | Atölye Yönetimi</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header style="background: var(--arka-plan); padding: 20px 0; border-bottom: 1px solid rgba(139, 94, 60, 0.1); margin-bottom: 30px;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h2 style="color: var(--koyu-kahve); margin: 0; font-family: 'Playfair Display', serif;">Atölye Yönetim Paneli</h2>
+                <p id="welcome-user" style="color: var(--orta-kahve); font-size: 1.1rem; font-weight: 500; margin-top: 5px;"></p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <span style="color: var(--koyu-kahve); font-weight: 500; background: rgba(139, 94, 60, 0.1); padding: 5px 15px; border-radius: 15px;">Yönetici Modu</span>
+                <button onclick="logout()" style="background: var(--accent-pink); color: white; border: none; padding: 10px 25px; border-radius: 25px; cursor: pointer; font-weight: 500; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(226, 149, 149, 0.3);">
+                    Çıkış Yap
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <section id="create-workshop" class="form-container" style="background: var(--input-bg); padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+            <h3 style="color: var(--koyu-kahve); margin-bottom: 20px;">Yeni Etkinlik İlanı Oluştur</h3>
+            <form id="workshopForm" onsubmit="handleCreateWorkshop(event)">
+                <input type="text" placeholder="Etkinlik Adı (Örn: Hafta Sonu Seramik Keyfi)" required>
+                
+                <div style="display: flex; gap: 10px;">
+                    <input type="date" required id="eventDate" style="flex: 2;">
+                    <input type="time" required style="flex: 1;">
+                </div>
+                
+                <input type="text" placeholder="Şehir (Örn: İstanbul)" required>
+                
+                <select required>
+                    <option value="" disabled selected>Kategori Seçiniz</option>
+                    <option>Seramik Boyama Atölyesi</option>
+                    <option>Seramikten Obje Yapımı</option>
+                    <option>Tuval Boyama Resim Atölyesi</option>
+                    <option>Mum Boyama ve Dekoratif Mum Tasarımı</option>
+                    <option>Makrome & İp Sanatı</option>
+                    <option>Cam Boyama</option>
+                    <option>Vitray Atölyesi</option>
+                    <option>Ahşap Boyama</option>
+                    <option>Saksı Süsleme & Bitki Tasarımı</option>
+                </select>
+
+                <textarea placeholder="Etkinlik Detayları, kullanılacak malzemeler vb..." style="min-height: 100px;"></textarea>
+                
+                <input type="number" placeholder="Kontenjan Sayısı" required id="quota">
+                
+                <button type="submit" style="width: 100%; background: #6D4C41; color: white; font-weight: bold; font-size: 1rem; padding: 15px; border-radius: 12px; margin-top: 20px; box-shadow: 0 5px 15px rgba(109, 76, 65, 0.3); transition: transform 0.2s;">
+                    İLANı YAYINA AL 🎨
+                </button>
+            </form>
+        </section>
+
+        <hr style="margin: 40px 0; border: 0; border-top: 2px dashed var(--accent-pink); opacity: 0.3;">
+
+        <section id="manage-workshops">
+            <h3 style="color: var(--koyu-kahve); margin-bottom: 20px;">Aktif İlanlarınız ve Yoklama Takibi</h3>
+            
+            <div id="available-workshops" class="workshop-grid">
+                <div style="text-align: center; padding: 40px; color: var(--orta-kahve); grid-column: 1/-1;">
+                    İlanlar yükleniyor...
+                </div>
+            </div>
+
+            <div id="attendance-panel" style="margin-top: 30px; display: none; background: #fff; padding: 25px; border-radius: 15px; border: 1px solid var(--accent-pink); box-shadow: 0 4px 20px rgba(0,0,0,0.05);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <h4 style="color: var(--koyu-kahve); margin: 0;">Anlık Yoklama Durumu</h4>
+                    <button onclick="stopAttendance()" style="background: #A3B18A; color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 500; transition: 0.3s;">
+                        Yoklamayı Bitir ✅
+                    </button>
+                </div>
+                <p id="attendance-status" style="font-size: 0.9rem; color: #666;">Katılımcılar bekleniyor...</p>
+                <ul id="marked-users" style="list-style: none; padding: 0;">
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katılımcı Paneli | Workshop Keşfet</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header style="background: var(--arka-plan); padding: 20px 0; border-bottom: 1px solid rgba(139, 94, 60, 0.1); margin-bottom: 30px;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; max-width: 900px;">
+            <div>
+                <h2 style="color: var(--koyu-kahve); margin: 0; font-family: 'Playfair Display', serif;">Workshop Keşfet</h2>
+                <p id="welcome-user" style="color: var(--orta-kahve); font-size: 1rem; font-weight: 500; margin-top: 5px;"></p>
+            </div>
+            <button onclick="logout()" style="background: var(--accent-pink); color: white; border: none; padding: 8px 20px; border-radius: 20px; cursor: pointer; font-size: 0.85rem; font-weight: 500; transition: 0.3s; box-shadow: 0 4px 12px rgba(226, 149, 149, 0.2);">Çıkış Yap</button>
+        </div>
+    </header>
+
+    <div class="container" style="max-width: 900px;">
+        <div style="display: flex; gap: 12px; margin-bottom: 35px; background: rgba(255,255,255,0.4); padding: 15px; border-radius: 15px; border: 1px solid rgba(139, 94, 60, 0.1); box-shadow: 0 4px 15px rgba(0,0,0,0.02);">
+            <select id="filter-city" style="margin: 0; flex: 1;">
+                <option value="">Tüm Şehirler</option>
+                </select>
+            <select id="filter-category" style="margin: 0; flex: 1;">
+                <option value="">Tüm Kategoriler</option>
+                <option>Seramik Boyama Atölyesi</option>
+                <option>Seramikten Obje Yapımı</option>
+                <option>Tuval Boyama Resim Atölyesi</option>
+                <option>Mum Boyama ve Dekoratif Mum Tasarımı</option>
+                <option>Makrome & İp Sanatı</option>
+                <option>Cam Boyama</option>
+                <option>Vitray Atölyesi</option>
+                <option>Ahşap Boyama</option>
+                <option>Saksı Süsleme & Bitki Tasarımı</option>
+            </select>
+            <button onclick="handleFilter()" style="white-space: nowrap; background: #6D4C41; color: white; padding: 0 30px; border-radius: 10px; border: none; cursor: pointer; font-weight: bold; box-shadow: 0 4px 12px rgba(109, 76, 65, 0.3);">FİLTRELE 🔍</button>
+        </div>
+
+        <div id="attendance-alert" style="display: none; background: #A3B18A; color: white; padding: 20px; border-radius: 12px; margin-bottom: 30px; text-align: center; box-shadow: 0 8px 20px rgba(163, 177, 138, 0.3);">
+            <p style="margin: 0 0 10px 0; font-weight: 500;">🔔 Şu an katıldığınız bir atölyede yoklama başladı!</p>
+            <button onclick="confirmAttendance()" style="background: white; color: #A3B18A; border: none; padding: 8px 20px; border-radius: 20px; cursor: pointer; font-weight: bold;">Buradayım!</button>
+        </div>
+
+        <h3 style="border-bottom: 2px solid var(--accent-pink); display: inline-block; padding-bottom: 5px; color: var(--koyu-kahve); font-family: 'Playfair Display', serif;">Mevcut İlanlar</h3>
+        <div id="available-workshops" style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;">
+            <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--orta-kahve);">Yükleniyor...</div>
+        </div>
+
+        <hr style="margin: 50px 0; border: 0; border-top: 1px solid var(--accent-pink); opacity: 0.2;">
+        
+        <h3 style="border-bottom: 2px solid var(--accent-pink); display: inline-block; padding-bottom: 5px; color: var(--koyu-kahve); font-family: 'Playfair Display', serif;">Etkinliklerim</h3>
+        <div style="margin-top: 20px;">
+            <div id="my-workshops" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 20px;">
+                <div style="background: var(--input-bg); padding: 20px; border-radius: 12px; border-left: 5px solid var(--accent-pink); opacity: 0.8; grid-column: 1/-1;">
+                    <p style="margin: 0; font-size: 0.9rem; color: var(--orta-kahve);">Henüz kayıtlı bir etkinliğiniz bulunmuyor.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>
